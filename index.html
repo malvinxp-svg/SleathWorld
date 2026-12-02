@@ -393,86 +393,98 @@
         0 15px 40px rgba(0, 0, 0, 0.45);
     }
 
-    /*
-      TENGKORAK BERGERAK
-      Naik turun + sedikit miring
-      + glow berdenyut
-    */
-
     .hero-mascot svg {
       display: block;
 
       transform-origin: center;
 
       animation:
-        skullFloat 3s ease-in-out infinite;
+        skullFloat 2.2s ease-in-out infinite;
 
-      filter:
-        drop-shadow(
-          0 0 10px
-          rgba(167, 139, 250, 0.45)
-        );
+      transition: transform 0.25s ease;
+    }
+
+    .hero-mascot:hover svg {
+      animation-duration: 1.1s;
     }
 
     @keyframes skullFloat {
 
       0% {
         transform:
-          translate3d(0, 0, 0)
-          rotate(0deg);
+          translate3d(0, 2px, 0)
+          rotate(-4deg)
+          scale(1);
 
         filter:
           drop-shadow(
             0 0 10px
-            rgba(167, 139, 250, 0.40)
+            rgba(167, 139, 250, 0.45)
           );
       }
 
-      25% {
+      20% {
         transform:
-          translate3d(-3px, -9px, 0)
-          rotate(-2deg);
+          translate3d(-7px, -11px, 0)
+          rotate(-9deg)
+          scale(1.04);
 
         filter:
           drop-shadow(
-            0 0 18px
-            rgba(217, 70, 239, 0.65)
+            0 0 22px
+            rgba(217, 70, 239, 0.75)
           );
       }
 
-      50% {
+      45% {
         transform:
-          translate3d(0, -15px, 0)
-          rotate(0deg);
+          translate3d(2px, -18px, 0)
+          rotate(3deg)
+          scale(1.06);
 
         filter:
           drop-shadow(
-            0 0 24px
-            rgba(167, 139, 250, 0.80)
+            0 0 28px
+            rgba(167, 139, 250, 0.90)
           );
       }
 
-      75% {
+      70% {
         transform:
-          translate3d(3px, -9px, 0)
-          rotate(2deg);
+          translate3d(8px, -9px, 0)
+          rotate(9deg)
+          scale(1.03);
 
         filter:
           drop-shadow(
-            0 0 18px
-            rgba(217, 70, 239, 0.65)
+            0 0 22px
+            rgba(244, 114, 182, 0.80)
+          );
+      }
+
+      85% {
+        transform:
+          translate3d(-3px, -4px, 0)
+          rotate(-5deg)
+          scale(0.99);
+
+        filter:
+          drop-shadow(
+            0 0 14px
+            rgba(167, 139, 250, 0.55)
           );
       }
 
       100% {
         transform:
-          translate3d(0, 0, 0)
-          rotate(0deg);
+          translate3d(0, 2px, 0)
+          rotate(-4deg)
+          scale(1);
 
         filter:
           drop-shadow(
             0 0 10px
-            rgba(167, 139, 250, 0.40)
+            rgba(167, 139, 250, 0.45)
           );
       }
 
@@ -502,6 +514,7 @@
 
     .section {
       padding: 10px 0 60px;
+      scroll-margin-top: 80px;
     }
 
     .sec-head {
@@ -932,7 +945,7 @@
 
         <div class="brand-icon">
 
-          <svg viewBox="0 0 200 180">
+          <svg viewBox="0 0 200 180" aria-hidden="true">
 
             <path
               d="M100 15 C45 15 15 50 18 92 C20 122 45 135 76 136 L80 156 C82 165 92 165 95 155 L100 143 L105 155 C108 165 118 165 120 156 L124 136 C155 135 180 122 182 92 C185 50 155 15 100 15 Z"
@@ -973,11 +986,12 @@
 
 
       <a
-        href="https://discord.gg/ISI-LINK-DISCORD-KAMU"
+        href="https://discord.com/users/1577790742804570253"
         target="_blank"
+        rel="noopener noreferrer"
         class="btn-dc-nav">
 
-        Join Discord
+        DM Discord
 
       </a>
 
@@ -1034,11 +1048,12 @@
             <!-- TOMBOL DISCORD -->
 
             <a
-              href="https://discord.gg/ISI-LINK-DISCORD-KAMU"
+              href="https://discord.com/users/1577790742804570253"
               target="_blank"
+              rel="noopener noreferrer"
               class="btn-secondary">
 
-              💬 Order di Discord
+              💬 Order via DM Discord
 
             </a>
 
@@ -1056,7 +1071,8 @@
           <svg
             width="140"
             height="126"
-            viewBox="0 0 200 180">
+            viewBox="0 0 200 180"
+            aria-hidden="true">
 
             <path
               d="M100 15 C45 15 15 50 18 92 C20 122 45 135 76 136 L80 156 C82 165 92 165 95 155 L100 143 L105 155 C108 165 118 165 120 156 L124 136 C155 135 180 122 182 92 C185 50 155 15 100 15 Z"
@@ -1135,8 +1151,9 @@
         ====================== -->
 
         <a
-          href="https://discord.gg/ISI-LINK-DISCORD-KAMU"
+          href="https://discord.com/users/1577790742804570253"
           target="_blank"
+          rel="noopener noreferrer"
           class="price-card">
 
           <div>
@@ -1190,8 +1207,9 @@
         ====================== -->
 
         <a
-          href="https://discord.gg/ISI-LINK-DISCORD-KAMU"
+          href="https://discord.com/users/1577790742804570253"
           target="_blank"
+          rel="noopener noreferrer"
           class="price-card popular">
 
           <div class="ribbon">
@@ -1252,8 +1270,9 @@
         ====================== -->
 
         <a
-          href="https://discord.gg/ISI-LINK-DISCORD-KAMU"
+          href="https://discord.com/users/1577790742804570253"
           target="_blank"
+          rel="noopener noreferrer"
           class="price-card">
 
           <div>
@@ -1328,11 +1347,12 @@
 
 
       <a
-        href="https://discord.gg/ISI-LINK-DISCORD-KAMU"
+        href="https://discord.com/users/1577790742804570253"
         target="_blank"
+        rel="noopener noreferrer"
         class="btn-white">
 
-        💬 Order di Discord
+        💬 Order via DM Discord
 
       </a>
 
