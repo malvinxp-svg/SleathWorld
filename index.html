@@ -142,6 +142,12 @@
       -webkit-text-fill-color: transparent;
     }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .btn-dc-nav {
       background: #5865f2;
       color: #fff;
@@ -164,6 +170,22 @@
 
       box-shadow:
         0 8px 25px rgba(88, 101, 242, 0.65);
+    }
+
+    .btn-copy-nav {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 13px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-copy-nav:hover {
+      background: rgba(255, 255, 255, 0.15);
     }
 
     /* =========================
@@ -350,6 +372,8 @@
       padding: 14px 22px;
 
       border-radius: 14px;
+
+      cursor: pointer;
 
       transition: 0.25s;
     }
@@ -689,6 +713,40 @@
     }
 
     /* =========================
+       BANTUAN LINK DISCORD SECTION
+    ========================= */
+
+    .alt-contact {
+      background: rgba(15, 23, 42, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .alt-contact h3 {
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .alt-contact p {
+      color: #94a3b8;
+      font-size: 13.5px;
+      margin-top: 3px;
+    }
+
+    .alt-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* =========================
        MODAL
     ========================= */
 
@@ -696,7 +754,7 @@
       position: fixed;
       inset: 0;
       z-index: 10000;
-      background: rgba(2, 6, 23, 0.80);
+      background: rgba(2, 6, 23, 0.82);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -710,7 +768,7 @@
 
     .modal-box {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: #0f172a;
       border: 1px solid rgba(167, 139, 250, 0.45);
       border-radius: 22px;
@@ -721,35 +779,100 @@
     .modal-box h3 {
       font-size: 20px;
       font-weight: 900;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .modal-price {
       color: #c4b5fd;
       font-size: 18px;
       font-weight: 900;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .modal-box p {
       color: #cbd5e1;
-      font-size: 14px;
-      margin-bottom: 20px;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+    }
+
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .copy-box span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-copy-inline {
+      background: #334155;
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-copy-inline:hover {
+      background: #475569;
     }
 
     .modal-actions {
       display: flex;
+      flex-direction: column;
       gap: 10px;
     }
 
     .modal-close {
+      width: 100%;
       background: rgba(255, 255, 255, 0.08);
       color: #e2e8f0;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 12px;
-      padding: 12px 16px;
+      padding: 11px 16px;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    /* =========================
+       TOAST NOTIFICATION
+    ========================= */
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #10b981;
+      color: #022c22;
+      font-size: 13.5px;
+      font-weight: 900;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 11000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     /* =========================
@@ -796,6 +919,12 @@
       margin-top: 4px;
     }
 
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     .btn-white {
       display: inline-block;
 
@@ -821,6 +950,24 @@
 
       box-shadow:
         0 8px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-outline-white {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 14px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.25s;
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255, 255, 255, 0.22);
     }
 
     /* =========================
@@ -859,10 +1006,10 @@
         height: 36px;
       }
 
-      .btn-dc-nav {
+      .btn-dc-nav,
+      .btn-copy-nav {
         font-size: 12px;
-
-        padding: 9px 13px;
+        padding: 9px 11px;
       }
 
       .hero {
@@ -907,15 +1054,26 @@
         min-height: 450px;
       }
 
+      .alt-contact {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .alt-btns,
+      .alt-btns .btn-secondary {
+        width: 100%;
+      }
+
       .cta-banner {
         flex-direction: column;
 
         text-align: center;
       }
 
-      .btn-white {
+      .cta-actions,
+      .btn-white,
+      .btn-outline-white {
         width: 100%;
-
         text-align: center;
       }
     }
@@ -960,13 +1118,19 @@
         <div>Sleath<span>.World</span></div>
       </a>
 
-      <a
-        href="https://discord.gg/Uz2QYYsJMr"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-dc-nav">
-        Join Discord
-      </a>
+      <div class="nav-actions">
+        <button type="button" class="btn-copy-nav" onclick="salinDiscord()">
+          📋 Salin DC
+        </button>
+        <a
+          data-dc-link
+          href="https://discord.gg/Uz2QYYsJMr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-dc-nav">
+          Join Discord
+        </a>
+      </div>
     </div>
   </nav>
 
@@ -995,12 +1159,17 @@
             </button>
 
             <a
+              data-dc-link
               href="https://discord.gg/Uz2QYYsJMr"
               target="_blank"
               rel="noopener noreferrer"
               class="btn-secondary">
               💬 Order di Discord
             </a>
+
+            <button type="button" class="btn-secondary" onclick="salinDiscord()">
+              📋 Salin Link Discord
+            </button>
           </div>
         </div>
 
@@ -1090,18 +1259,45 @@
       </div>
     </section>
 
+    <!-- BANTUAN LINK DISCORD -->
+    <section class="alt-contact">
+      <div>
+        <h3>🔗 Link Discord Gagal Terbuka di Browser?</h3>
+        <p>Salin link undangan Discord secara manual lalu tempel langsung ke aplikasi Discord.</p>
+      </div>
+      <div class="alt-btns">
+        <button type="button" class="btn-secondary" onclick="salinDiscord()">
+          📋 Salin Invite Discord
+        </button>
+        <a
+          data-dc-link
+          href="https://discord.gg/Uz2QYYsJMr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary">
+          💬 Buka Discord
+        </a>
+      </div>
+    </section>
+
     <section class="cta-banner">
       <div>
         <h2>🚀 Siap Bikin Website Servermu?</h2>
         <p>Order sekarang dan buat servermu terlihat lebih profesional.</p>
       </div>
-      <a
-        href="https://discord.gg/Uz2QYYsJMr"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-white">
-        💬 Order di Discord
-      </a>
+      <div class="cta-actions">
+        <a
+          data-dc-link
+          href="https://discord.gg/Uz2QYYsJMr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-white">
+          💬 Order di Discord
+        </a>
+        <button type="button" class="btn-outline-white" onclick="salinDiscord()">
+          📋 Salin Link
+        </button>
+      </div>
     </section>
 
   </div>
@@ -1112,17 +1308,27 @@
       <h3 id="modalPaketNama">Paket Website</h3>
       <div id="modalPaketHarga" class="modal-price">Rp30.000</div>
       <p>
-        Klik tombol di bawah untuk menuju server Discord resmi <strong>Sleath.World</strong> dan sertakan nama paket saat membuka tiket/chat order.
+        Klik tombol di bawah untuk menuju server Discord <strong>Sleath.World</strong>, atau salin link undangan dan tempel langsung di aplikasi Discord jika browser gagal membuka tautan.
       </p>
+
+      <div class="copy-box">
+        <span id="modalDcText">https://discord.gg/Uz2QYYsJMr</span>
+        <button type="button" class="btn-copy-inline" onclick="salinDiscord()">
+          Salin
+        </button>
+      </div>
+
       <div class="modal-actions">
         <a
+          data-dc-link
           href="https://discord.gg/Uz2QYYsJMr"
           target="_blank"
           rel="noopener noreferrer"
           class="btn-primary"
-          style="flex: 1;">
-          Lanjut ke Discord
+          style="width: 100%;">
+          💬 Lanjut ke Discord
         </a>
+
         <button type="button" class="modal-close" onclick="tutupModalLangsung()">
           Tutup
         </button>
@@ -1130,11 +1336,32 @@
     </div>
   </div>
 
+  <!-- TOAST SALIN LINK -->
+  <div id="copyToast" class="toast">
+    ✓ Link Discord berhasil disalin!
+  </div>
+
   <footer>
     © 2026 Sleath.World — Jasa Pembuatan Website GTPS & Gaming
   </footer>
 
   <script>
+    // =========================
+    // PENGATURAN LINK DISCORD (UBAH DI SINI SAJA)
+    // =========================
+    const DISCORD_LINK = "https://discord.gg/Uz2QYYsJMr";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("[data-dc-link]").forEach((el) => {
+        el.href = DISCORD_LINK;
+      });
+
+      const modalDcText = document.getElementById("modalDcText");
+      if (modalDcText) {
+        modalDcText.textContent = DISCORD_LINK;
+      }
+    });
+
     function bukaHarga() {
       const harga = document.getElementById("harga");
       if (harga) {
@@ -1160,7 +1387,35 @@
         tutupModalLangsung();
       }
     }
+
+    function salinDiscord() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(DISCORD_LINK).then(tampilkanToast).catch(fallbackSalin);
+      } else {
+        fallbackSalin();
+      }
+    }
+
+    function fallbackSalin() {
+      const tempInput = document.createElement("input");
+      tempInput.value = DISCORD_LINK;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      tampilkanToast();
+    }
+
+    let toastTimer;
+    function tampilkanToast() {
+      const toast = document.getElementById("copyToast");
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2500);
+    }
   </script>
 
 </body>
-</html>
+  </html>
