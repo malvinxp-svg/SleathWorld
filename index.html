@@ -18,8 +18,8 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI',
-        Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Arial, sans-serif;
 
       background-color: #060913;
       color: #f8fafc;
@@ -51,6 +51,8 @@
         100% 100%,
         36px 36px,
         36px 36px;
+
+      min-height: 100vh;
     }
 
     a {
@@ -58,17 +60,23 @@
       color: inherit;
     }
 
-    /* NAVBAR */
+    button {
+      font-family: inherit;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
 
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 9999;
 
-      background: rgba(6, 9, 19, 0.88);
+      background: rgba(6, 9, 19, 0.90);
       backdrop-filter: blur(12px);
 
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
 
       padding: 14px 20px;
     }
@@ -78,8 +86,10 @@
       margin: 0 auto;
 
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+
+      gap: 15px;
     }
 
     .brand {
@@ -87,8 +97,10 @@
       align-items: center;
       gap: 10px;
 
-      font-weight: 900;
       font-size: 20px;
+      font-weight: 900;
+
+      white-space: nowrap;
     }
 
     .brand-icon {
@@ -104,14 +116,17 @@
           #d946ef
         );
 
-      padding: 5px;
-
       display: flex;
       align-items: center;
       justify-content: center;
 
       box-shadow:
-        0 4px 15px rgba(124,58,237,0.5);
+        0 4px 18px rgba(124, 58, 237, 0.60);
+    }
+
+    .brand-icon svg {
+      width: 27px;
+      height: 25px;
     }
 
     .brand span {
@@ -127,108 +142,112 @@
     }
 
     .btn-dc-nav {
-      background: #5865F2;
+      background: #5865f2;
       color: #fff;
 
-      font-weight: 700;
       font-size: 13px;
+      font-weight: 800;
 
-      padding: 9px 16px;
+      padding: 10px 16px;
 
-      border-radius: 10px;
+      border-radius: 11px;
 
       box-shadow:
-        0 4px 14px rgba(88,101,242,0.45);
+        0 5px 18px rgba(88, 101, 242, 0.45);
 
-      transition: 0.25s;
+      transition: 0.2s;
     }
 
     .btn-dc-nav:hover {
       transform: translateY(-2px);
+
       box-shadow:
-        0 6px 22px rgba(88,101,242,0.7);
+        0 8px 25px rgba(88, 101, 242, 0.65);
     }
 
-    /* CONTAINER */
+    /* =========================
+       CONTAINER
+    ========================= */
 
     .container {
       max-width: 1050px;
       margin: 0 auto;
+
       padding: 0 20px;
     }
 
-    /* HERO */
+    /* =========================
+       HERO
+    ========================= */
 
     .hero {
-      padding: 28px 0 48px;
+      padding: 28px 0 55px;
     }
 
     .hero-box {
+      position: relative;
+      overflow: hidden;
+
       background:
         linear-gradient(
           145deg,
-          rgba(46,16,101,0.7),
-          rgba(15,23,42,0.92),
-          rgba(112,26,117,0.55)
+          rgba(46, 16, 101, 0.72),
+          rgba(15, 23, 42, 0.94),
+          rgba(112, 26, 117, 0.55)
         );
 
       border:
-        1px solid rgba(139,92,246,0.45);
+        1px solid rgba(139, 92, 246, 0.45);
 
       border-radius: 26px;
 
-      padding: 32px 24px;
+      padding: 35px 25px;
 
       display: flex;
-      flex-wrap: wrap;
 
       align-items: center;
       justify-content: space-between;
 
-      gap: 28px;
+      gap: 30px;
 
       box-shadow:
-        0 20px 50px rgba(124,58,237,0.25);
+        0 20px 55px rgba(124, 58, 237, 0.25);
     }
 
     .hero-text {
-      flex: 1 1 100%;
-    }
-
-    @media (min-width: 768px) {
-      .hero-text {
-        flex: 1 1 55%;
-      }
+      flex: 1;
+      min-width: 0;
     }
 
     .badge {
       display: inline-block;
 
       background:
-        rgba(139,92,246,0.22);
+        rgba(139, 92, 246, 0.22);
 
       border:
-        1px solid rgba(167,139,250,0.4);
+        1px solid rgba(167, 139, 250, 0.45);
 
       color: #c4b5fd;
 
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 900;
 
-      padding: 6px 14px;
+      padding: 7px 14px;
 
       border-radius: 50px;
 
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .hero h1 {
-      font-size: 34px;
+      font-size: 42px;
+
+      line-height: 1.1;
+
       font-weight: 900;
 
-      line-height: 1.15;
-
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .hero h1 span {
@@ -249,16 +268,32 @@
 
       font-size: 15px;
 
-      margin-bottom: 24px;
+      max-width: 650px;
+
+      margin-bottom: 25px;
     }
 
     .hero-btns {
       display: flex;
+
       flex-wrap: wrap;
+
       gap: 12px;
     }
 
+    /* =========================
+       BUTTON
+    ========================= */
+
     .btn-primary {
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+
+      border: 0;
+      outline: 0;
+
       background:
         linear-gradient(
           90deg,
@@ -268,36 +303,48 @@
 
       color: #fff;
 
-      font-weight: 800;
       font-size: 15px;
+      font-weight: 900;
 
       padding: 14px 24px;
 
       border-radius: 14px;
 
+      cursor: pointer;
+
       box-shadow:
-        0 0 25px rgba(139,92,246,0.6);
+        0 0 28px rgba(139, 92, 246, 0.60);
 
       transition: 0.25s;
     }
 
     .btn-primary:hover {
       transform: translateY(-3px);
+
       box-shadow:
-        0 0 35px rgba(217,70,239,0.8);
+        0 0 40px rgba(217, 70, 239, 0.80);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
     }
 
     .btn-secondary {
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+
       background:
-        rgba(255,255,255,0.1);
+        rgba(255, 255, 255, 0.10);
 
       border:
-        1px solid rgba(255,255,255,0.2);
+        1px solid rgba(255, 255, 255, 0.20);
 
       color: #fff;
 
-      font-weight: 700;
       font-size: 15px;
+      font-weight: 800;
 
       padding: 14px 22px;
 
@@ -308,43 +355,131 @@
 
     .btn-secondary:hover {
       background:
-        rgba(255,255,255,0.16);
+        rgba(255, 255, 255, 0.16);
 
       transform: translateY(-2px);
     }
 
-    /* MASCOT */
+    /* =========================
+       MASCOT / TENGKORAK
+    ========================= */
 
     .hero-mascot {
-      width: 100%;
-      max-width: 260px;
+      width: 260px;
+      min-width: 260px;
 
-      margin: 0 auto;
+      min-height: 250px;
 
       background:
         linear-gradient(
           180deg,
-          rgba(124,58,237,0.3),
-          rgba(217,70,239,0.25)
+          rgba(124, 58, 237, 0.30),
+          rgba(217, 70, 239, 0.22)
         );
 
       border:
-        1px solid rgba(255,255,255,0.2);
+        1px solid rgba(255, 255, 255, 0.20);
 
       border-radius: 24px;
 
-      padding: 24px 20px;
+      display: flex;
 
-      text-align: center;
+      align-items: center;
+      justify-content: center;
+
+      flex-direction: column;
 
       box-shadow:
-        0 15px 35px rgba(0,0,0,0.5);
+        0 15px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    /*
+      TENGKORAK BERGERAK
+      Naik turun + sedikit miring
+      + glow berdenyut
+    */
+
+    .hero-mascot svg {
+      display: block;
+
+      transform-origin: center;
+
+      animation:
+        skullFloat 3s ease-in-out infinite;
+
+      filter:
+        drop-shadow(
+          0 0 10px
+          rgba(167, 139, 250, 0.45)
+        );
+    }
+
+    @keyframes skullFloat {
+
+      0% {
+        transform:
+          translate3d(0, 0, 0)
+          rotate(0deg);
+
+        filter:
+          drop-shadow(
+            0 0 10px
+            rgba(167, 139, 250, 0.40)
+          );
+      }
+
+      25% {
+        transform:
+          translate3d(-3px, -9px, 0)
+          rotate(-2deg);
+
+        filter:
+          drop-shadow(
+            0 0 18px
+            rgba(217, 70, 239, 0.65)
+          );
+      }
+
+      50% {
+        transform:
+          translate3d(0, -15px, 0)
+          rotate(0deg);
+
+        filter:
+          drop-shadow(
+            0 0 24px
+            rgba(167, 139, 250, 0.80)
+          );
+      }
+
+      75% {
+        transform:
+          translate3d(3px, -9px, 0)
+          rotate(2deg);
+
+        filter:
+          drop-shadow(
+            0 0 18px
+            rgba(217, 70, 239, 0.65)
+          );
+      }
+
+      100% {
+        transform:
+          translate3d(0, 0, 0)
+          rotate(0deg);
+
+        filter:
+          drop-shadow(
+            0 0 10px
+            rgba(167, 139, 250, 0.40)
+          );
+      }
+
     }
 
     .mascot-tag {
-      display: inline-block;
-
-      margin-top: 12px;
+      margin-top: 15px;
 
       background: #060913;
 
@@ -354,19 +489,24 @@
       color: #c4b5fd;
 
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 900;
 
       padding: 5px 14px;
 
       border-radius: 20px;
-
-      letter-spacing: 0.5px;
     }
 
-    /* SECTION */
+    /* =========================
+       SECTION
+    ========================= */
+
+    .section {
+      padding: 10px 0 60px;
+    }
 
     .sec-head {
       text-align: center;
+
       margin-bottom: 28px;
     }
 
@@ -374,7 +514,7 @@
       color: #e879f9;
 
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 900;
 
       text-transform: uppercase;
 
@@ -382,7 +522,8 @@
     }
 
     .sec-title {
-      font-size: 26px;
+      font-size: 28px;
+
       font-weight: 900;
 
       margin-top: 4px;
@@ -396,41 +537,41 @@
       margin-top: 6px;
     }
 
-    /* PRICE */
+    /* =========================
+       PRICE GRID
+    ========================= */
 
     .grid-3 {
       display: grid;
 
       grid-template-columns:
-        repeat(
-          auto-fit,
-          minmax(270px, 1fr)
-        );
+        repeat(3, minmax(0, 1fr));
 
-      gap: 22px;
-
-      margin-bottom: 56px;
+      gap: 20px;
     }
 
     .price-card {
       position: relative;
 
-      background:
-        rgba(15,23,42,0.92);
-
-      border:
-        1px solid rgba(255,255,255,0.12);
-
-      border-radius: 24px;
-
-      padding: 26px 22px;
-
       display: flex;
+
       flex-direction: column;
 
       justify-content: space-between;
 
-      min-height: 480px;
+      min-height: 475px;
+
+      background:
+        rgba(15, 23, 42, 0.94);
+
+      border:
+        1px solid rgba(255, 255, 255, 0.12);
+
+      border-radius: 24px;
+
+      padding: 25px 22px;
+
+      color: #fff;
 
       cursor: pointer;
 
@@ -440,36 +581,32 @@
         box-shadow 0.25s ease;
     }
 
-    /* INI YANG MEMBUAT KARTU BISA DIKLIK */
-
     .price-card:hover {
       transform: translateY(-8px);
 
       border-color: #a78bfa;
 
       box-shadow:
-        0 18px 50px rgba(139,92,246,0.4);
+        0 20px 50px rgba(139, 92, 246, 0.40);
     }
 
     .price-card:active {
-      transform:
-        translateY(-2px)
-        scale(0.98);
+      transform: scale(0.98);
     }
 
     .price-card.popular {
       background:
         linear-gradient(
           180deg,
-          rgba(76,29,149,0.7),
-          rgba(15,23,42,0.96)
+          rgba(76, 29, 149, 0.75),
+          rgba(15, 23, 42, 0.96)
         );
 
       border:
         2px solid #8b5cf6;
 
       box-shadow:
-        0 15px 40px rgba(139,92,246,0.35);
+        0 15px 45px rgba(139, 92, 246, 0.30);
     }
 
     .ribbon {
@@ -490,7 +627,7 @@
       font-size: 11px;
       font-weight: 900;
 
-      padding: 4px 12px;
+      padding: 5px 12px;
 
       border-radius: 20px;
     }
@@ -500,41 +637,41 @@
 
       width: fit-content;
 
-      font-size: 11px;
-      font-weight: 800;
-
-      padding: 4px 10px;
-
-      border-radius: 20px;
-
       background:
-        rgba(255,255,255,0.08);
+        rgba(255, 255, 255, 0.08);
 
       color: #cbd5e1;
+
+      font-size: 11px;
+      font-weight: 900;
+
+      padding: 5px 10px;
+
+      border-radius: 20px;
     }
 
     .pkg-name {
       font-size: 22px;
-      font-weight: 800;
 
-      margin-top: 10px;
+      font-weight: 900;
+
+      margin-top: 11px;
     }
 
     .pkg-price {
       font-size: 34px;
-      font-weight: 900;
 
-      margin: 4px 0;
+      font-weight: 950;
 
-      color: #fff;
+      margin: 3px 0;
     }
 
     .pkg-sub {
-      font-size: 12.5px;
-
       color: #94a3b8;
 
-      margin-bottom: 16px;
+      font-size: 12.5px;
+
+      margin-bottom: 17px;
     }
 
     .pkg-list {
@@ -544,18 +681,20 @@
     }
 
     .pkg-list li {
-      font-size: 14px;
-
       color: #e2e8f0;
 
-      padding: 7px 0;
+      font-size: 14px;
+
+      padding: 8px 0;
 
       border-bottom:
-        1px solid rgba(255,255,255,0.06);
+        1px solid rgba(255, 255, 255, 0.06);
     }
 
     .btn-order {
       display: block;
+
+      width: 100%;
 
       text-align: center;
 
@@ -563,9 +702,9 @@
 
       color: #fff;
 
-      font-weight: 800;
-
       font-size: 14px;
+
+      font-weight: 900;
 
       padding: 14px;
 
@@ -583,16 +722,20 @@
         );
 
       box-shadow:
-        0 0 20px rgba(139,92,246,0.5);
+        0 0 22px rgba(139, 92, 246, 0.50);
     }
 
-    /* CTA */
+    /* =========================
+       CTA
+    ========================= */
 
     .cta-banner {
+      margin: 5px 0 50px;
+
       background:
         linear-gradient(
           90deg,
-          #5865F2,
+          #5865f2,
           #7c3aed
         );
 
@@ -601,44 +744,47 @@
       padding: 28px 24px;
 
       display: flex;
-      flex-wrap: wrap;
 
       align-items: center;
+
       justify-content: space-between;
 
-      gap: 18px;
-
-      margin-bottom: 48px;
+      gap: 20px;
 
       box-shadow:
-        0 15px 35px rgba(88,101,242,0.35);
+        0 15px 35px rgba(88, 101, 242, 0.35);
     }
 
     .cta-banner h2 {
       font-size: 22px;
+
       font-weight: 900;
     }
 
     .cta-banner p {
-      font-size: 14px;
-
       color: #e0e7ff;
+
+      font-size: 14px;
 
       margin-top: 4px;
     }
 
     .btn-white {
+      display: inline-block;
+
       background: #fff;
 
       color: #4f46e5;
 
-      font-weight: 900;
-
       font-size: 14px;
+
+      font-weight: 900;
 
       padding: 14px 22px;
 
       border-radius: 14px;
+
+      white-space: nowrap;
 
       transition: 0.25s;
     }
@@ -647,14 +793,16 @@
       transform: translateY(-3px);
 
       box-shadow:
-        0 8px 25px rgba(0,0,0,0.25);
+        0 8px 25px rgba(0, 0, 0, 0.25);
     }
 
-    /* FOOTER */
+    /* =========================
+       FOOTER
+    ========================= */
 
     footer {
       border-top:
-        1px solid rgba(255,255,255,0.1);
+        1px solid rgba(255, 255, 255, 0.10);
 
       padding: 26px 20px;
 
@@ -665,9 +813,11 @@
       font-size: 13px;
     }
 
-    /* MOBILE */
+    /* =========================
+       MOBILE
+    ========================= */
 
-    @media (max-width: 600px) {
+    @media (max-width: 767px) {
 
       .navbar {
         padding: 12px 14px;
@@ -683,8 +833,9 @@
       }
 
       .btn-dc-nav {
-        padding: 8px 12px;
         font-size: 12px;
+
+        padding: 9px 13px;
       }
 
       .hero {
@@ -693,10 +844,12 @@
 
       .hero-box {
         padding: 28px 22px;
+
+        display: block;
       }
 
       .hero h1 {
-        font-size: 34px;
+        font-size: 37px;
       }
 
       .hero p {
@@ -710,12 +863,13 @@
       .btn-primary,
       .btn-secondary {
         width: 100%;
-        text-align: center;
       }
 
       .hero-mascot {
-        max-width: 100%;
-        min-height: 220px;
+        width: 100%;
+        min-width: 0;
+
+        margin-top: 30px;
       }
 
       .grid-3 {
@@ -723,25 +877,52 @@
       }
 
       .price-card {
-        min-height: 440px;
+        min-height: 450px;
       }
 
       .cta-banner {
+        flex-direction: column;
+
         text-align: center;
-        justify-content: center;
       }
 
       .btn-white {
         width: 100%;
+
         text-align: center;
       }
     }
+
+    /* =========================
+       REDUCED MOTION
+    ========================= */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-mascot svg {
+        animation: none;
+      }
+
+      .price-card,
+      .btn-primary,
+      .btn-secondary,
+      .btn-white {
+        transition: none;
+      }
+    }
+
   </style>
 </head>
 
 <body>
 
-  <!-- NAVBAR -->
+  <!-- =========================
+       NAVBAR
+  ========================= -->
 
   <nav class="navbar">
 
@@ -751,10 +932,7 @@
 
         <div class="brand-icon">
 
-          <svg
-            width="26"
-            height="24"
-            viewBox="0 0 200 180">
+          <svg viewBox="0 0 200 180">
 
             <path
               d="M100 15 C45 15 15 50 18 92 C20 122 45 135 76 136 L80 156 C82 165 92 165 95 155 L100 143 L105 155 C108 165 118 165 120 156 L124 136 C155 135 180 122 182 92 C185 50 155 15 100 15 Z"
@@ -793,6 +971,7 @@
 
       </a>
 
+
       <a
         href="https://discord.gg/ISI-LINK-DISCORD-KAMU"
         target="_blank"
@@ -809,7 +988,9 @@
 
   <div class="container">
 
-    <!-- HERO -->
+    <!-- =========================
+         HERO
+    ========================= -->
 
     <section class="hero">
 
@@ -821,10 +1002,12 @@
             ⚡ JASA BIKIN WEB MULAI RP 30.000
           </div>
 
+
           <h1>
             Bikin Website Servermu Jadi
             <span>Keren & Berkelas!</span>
           </h1>
+
 
           <p>
             Tinggalkan link polos yang membosankan!
@@ -833,11 +1016,22 @@
             maupun toko digital dengan desain modern & interaktif.
           </p>
 
+
           <div class="hero-btns">
 
-            <a href="#harga" class="btn-primary">
+            <!-- TOMBOL HARGA -->
+
+            <button
+              type="button"
+              class="btn-primary"
+              onclick="bukaHarga()">
+
               🚀 Lihat Harga Jasa Web
-            </a>
+
+            </button>
+
+
+            <!-- TOMBOL DISCORD -->
 
             <a
               href="https://discord.gg/ISI-LINK-DISCORD-KAMU"
@@ -853,15 +1047,16 @@
         </div>
 
 
-        <!-- MASCOT -->
+        <!-- =========================
+             TENGKORAK
+        ========================= -->
 
         <div class="hero-mascot">
 
           <svg
             width="140"
             height="126"
-            viewBox="0 0 200 180"
-            style="display:block;margin:0 auto;">
+            viewBox="0 0 200 180">
 
             <path
               d="M100 15 C45 15 15 50 18 92 C20 122 45 135 76 136 L80 156 C82 165 92 165 95 155 L100 143 L105 155 C108 165 118 165 120 156 L124 136 C155 135 180 122 182 92 C185 50 155 15 100 15 Z"
@@ -869,6 +1064,7 @@
               stroke="#2D0C24"
               stroke-width="10"
               stroke-linejoin="round"/>
+
 
             <ellipse
               cx="66"
@@ -878,6 +1074,7 @@
               transform="rotate(-12 66 88)"
               fill="#2D0C24"/>
 
+
             <ellipse
               cx="134"
               cy="84"
@@ -886,11 +1083,13 @@
               transform="rotate(10 134 84)"
               fill="#2D0C24"/>
 
+
             <path
               d="M100 104 C92 112 88 122 95 124 C98 125 100 122 100 122 C100 122 102 125 105 124 C112 122 108 112 100 104 Z"
               fill="#2D0C24"/>
 
           </svg>
+
 
           <div class="mascot-tag">
             SLEATH.WORLD
@@ -903,9 +1102,13 @@
     </section>
 
 
-    <!-- HARGA -->
+    <!-- =========================
+         HARGA
+    ========================= -->
 
-    <section id="harga">
+    <section
+      id="harga"
+      class="section">
 
       <div class="sec-head">
 
@@ -927,7 +1130,9 @@
       <div class="grid-3">
 
 
-        <!-- BASIC -->
+        <!-- =====================
+             BASIC
+        ====================== -->
 
         <a
           href="https://discord.gg/ISI-LINK-DISCORD-KAMU"
@@ -940,17 +1145,21 @@
               STARTER
             </span>
 
+
             <div class="pkg-name">
               Basic Web
             </div>
+
 
             <div class="pkg-price">
               Rp30.000
             </div>
 
+
             <div class="pkg-sub">
               Cocok untuk server kecil
             </div>
+
 
             <ul class="pkg-list">
 
@@ -968,6 +1177,7 @@
 
           </div>
 
+
           <span class="btn-order">
             💬 Pesan Sekarang
           </span>
@@ -975,7 +1185,9 @@
         </a>
 
 
-        <!-- PRO -->
+        <!-- =====================
+             PRO
+        ====================== -->
 
         <a
           href="https://discord.gg/ISI-LINK-DISCORD-KAMU"
@@ -986,23 +1198,28 @@
             🔥 POPULER
           </div>
 
+
           <div>
 
             <span class="pkg-tag">
               PRO
             </span>
 
+
             <div class="pkg-name">
               Pro Web
             </div>
+
 
             <div class="pkg-price">
               Rp50.000
             </div>
 
+
             <div class="pkg-sub">
               Untuk GTPS & komunitas game
             </div>
+
 
             <ul class="pkg-list">
 
@@ -1022,6 +1239,7 @@
 
           </div>
 
+
           <span class="btn-order">
             🚀 Pesan Sekarang
           </span>
@@ -1029,7 +1247,9 @@
         </a>
 
 
-        <!-- PREMIUM -->
+        <!-- =====================
+             CUSTOM
+        ====================== -->
 
         <a
           href="https://discord.gg/ISI-LINK-DISCORD-KAMU"
@@ -1042,17 +1262,21 @@
               PREMIUM
             </span>
 
+
             <div class="pkg-name">
               Custom Web
             </div>
+
 
             <div class="pkg-price">
               Rp100.000+
             </div>
 
+
             <div class="pkg-sub">
               Website custom sesuai request
             </div>
+
 
             <ul class="pkg-list">
 
@@ -1072,6 +1296,7 @@
 
           </div>
 
+
           <span class="btn-order">
             💎 Order Custom
           </span>
@@ -1083,7 +1308,9 @@
     </section>
 
 
-    <!-- CTA -->
+    <!-- =========================
+         CTA
+    ========================= -->
 
     <section class="cta-banner">
 
@@ -1099,6 +1326,7 @@
 
       </div>
 
+
       <a
         href="https://discord.gg/ISI-LINK-DISCORD-KAMU"
         target="_blank"
@@ -1113,13 +1341,40 @@
   </div>
 
 
-  <!-- FOOTER -->
+  <!-- =========================
+       FOOTER
+  ========================= -->
 
   <footer>
 
     © 2026 Sleath.World — Jasa Pembuatan Website GTPS & Gaming
 
   </footer>
+
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================= -->
+
+  <script>
+
+    function bukaHarga() {
+
+      const harga =
+        document.getElementById("harga");
+
+      if (harga) {
+
+        harga.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+
+      }
+
+    }
+
+  </script>
 
 </body>
   </html>
