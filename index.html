@@ -5,16 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SLEATH WEB SERVICE — Jasa Pembuatan Website</title>
   <style>
+    @property --rgb-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
     :root {
-      --bg: #09090b;
-      --surface: #121216;
-      --surface-2: #1a1a21;
-      --border: #2a2a35;
-      --text: #f4f4f6;
-      --muted: #a1a1aa;
-      --accent: #e11d48;
-      --accent-hover: #be123c;
-      --accent-soft: rgba(225, 29, 72, 0.14);
+      --bg: #07070a;
+      --surface: rgba(18, 18, 25, 0.78);
+      --surface-solid: #121219;
+      --surface-2: rgba(27, 27, 38, 0.85);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f5f8;
+      --muted: #a1a1b0;
+      --accent: #f43f5e;
+      --accent-soft: rgba(244, 63, 94, 0.14);
       --success: #22c55e;
       --gold: #facc15;
     }
@@ -25,12 +31,98 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(244, 63, 94, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 18%, rgba(56, 189, 248, 0.11), transparent 36%),
+        radial-gradient(circle at 50% 85%, rgba(168, 85, 247, 0.10), transparent 42%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    @keyframes rgbSpin {
+      to {
+        --rgb-angle: 360deg;
+      }
+    }
+
+    @keyframes skullFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(-2deg) scale(1);
+      }
+      50% {
+        transform: translateY(-11px) rotate(2.5deg) scale(1.03);
+      }
+    }
+
+    @keyframes shadowPulse {
+      0%, 100% {
+        transform: scale(0.92);
+        opacity: 0.45;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 0.75;
+      }
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 19px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 2px solid transparent;
+      cursor: pointer;
+      color: #ffffff;
+      background-clip: padding-box, border-box;
+      background-origin: padding-box, border-box;
+      animation: rgbSpin 3.2s linear infinite;
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    .btn-primary {
+      background-image:
+        linear-gradient(135deg, #241019, #151520),
+        conic-gradient(from var(--rgb-angle), #ff2a5f, #ff9900, #22ff88, #00d2ff, #b84dff, #ff2a5f);
+    }
+
+    .btn-wa {
+      background-image:
+        linear-gradient(135deg, #0c2618, #0f1b17),
+        conic-gradient(from var(--rgb-angle), #22ff88, #00d2ff, #b84dff, #ff2a5f, #ff9900, #22ff88);
+    }
+
+    .btn-ghost {
+      background-image:
+        linear-gradient(135deg, #191924, #111118),
+        conic-gradient(from var(--rgb-angle), #00d2ff, #b84dff, #ff2a5f, #ff9900, #22ff88, #00d2ff);
     }
 
     .container {
@@ -43,8 +135,8 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(9, 9, 11, 0.85);
-      backdrop-filter: blur(12px);
+      background: rgba(7, 7, 10, 0.72);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -52,7 +144,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
+      height: 74px;
       gap: 12px;
     }
 
@@ -67,14 +159,23 @@
       color: var(--text);
     }
 
-    .brand img {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-      border-radius: 10px;
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: #ffffff;
       padding: 3px;
-      border: 1px solid var(--border);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: skullFloat 3.4s ease-in-out infinite;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .nav-actions {
@@ -84,71 +185,30 @@
       flex-wrap: wrap;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-wa {
-      background: #16a34a;
-      color: #fff;
-    }
-
-    .btn-wa:hover {
-      background: #15803d;
-      transform: translateY(-1px);
-    }
-
-    .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .btn-ghost:hover {
-      border-color: #4b4b5c;
-      background: #22222c;
-    }
-
     .hero {
-      padding: 64px 0 48px;
+      padding: 68px 0 52px;
       text-align: center;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.18), transparent 60%);
+    }
+
+    .mascot-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 22px;
     }
 
     .mascot-box {
-      width: 132px;
-      height: 132px;
-      margin: 0 auto 20px;
-      border-radius: 26px;
+      width: 142px;
+      height: 142px;
+      border-radius: 30px;
       background: #ffffff;
-      padding: 10px;
-      border: 2px solid var(--accent);
-      box-shadow: 0 12px 32px rgba(225, 29, 72, 0.25);
+      padding: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 18px 42px rgba(244, 63, 94, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
+      animation: skullFloat 3.2s ease-in-out infinite;
     }
 
     .mascot-box img {
@@ -157,33 +217,48 @@
       object-fit: contain;
     }
 
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
+    .mascot-shadow {
+      width: 92px;
+      height: 12px;
+      margin-top: 12px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(225, 29, 72, 0.4);
+      background: radial-gradient(ellipse at center, rgba(244, 63, 94, 0.55), transparent 72%);
+      animation: shadowPulse 3.2s ease-in-out infinite;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.38);
       color: #fda4af;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-size: clamp(2.1rem, 5.2vw, 3.35rem);
       font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
     }
 
     h1 span {
-      color: var(--accent);
+      background: linear-gradient(90deg, #fb7185, #f43f5e, #fbbf24);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .hero p {
       max-width: 650px;
-      margin: 0 auto 26px;
+      margin: 0 auto 28px;
       color: var(--muted);
       font-size: 1.02rem;
     }
@@ -191,19 +266,20 @@
     .hero-buttons {
       display: flex;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .section-header {
       text-align: center;
-      margin: 36px auto 28px;
+      margin: 40px auto 30px;
       max-width: 640px;
     }
 
     .section-header h2 {
-      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      font-size: clamp(1.55rem, 3.5vw, 2.2rem);
       font-weight: 800;
+      letter-spacing: -0.015em;
       margin-bottom: 8px;
     }
 
@@ -215,49 +291,52 @@
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 22px;
+      gap: 24px;
       margin-bottom: 56px;
     }
 
     .card {
       background: var(--surface);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
+      border-radius: 22px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .card:hover {
-      transform: translateY(-4px);
-      border-color: #464658;
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
     }
 
     .card.featured {
-      border-color: var(--accent);
-      box-shadow: 0 12px 36px rgba(225, 29, 72, 0.16);
-      background: linear-gradient(180deg, rgba(225, 29, 72, 0.08) 0%, var(--surface) 38%);
+      border-color: rgba(244, 63, 94, 0.55);
+      box-shadow: 0 16px 44px rgba(244, 63, 94, 0.16);
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.10) 0%, var(--surface) 42%);
     }
 
     .popular-tag {
       position: absolute;
       top: -12px;
-      right: 20px;
-      background: var(--accent);
+      right: 22px;
+      background: linear-gradient(90deg, #f43f5e, #fb7185);
       color: #fff;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
       padding: 4px 12px;
       border-radius: 999px;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 6px 16px rgba(244, 63, 94, 0.35);
     }
 
     .plan-name {
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 800;
       color: var(--text);
       margin-bottom: 6px;
@@ -266,14 +345,16 @@
     .plan-desc {
       font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .price {
-      font-size: 2rem;
+      font-size: 2.1rem;
       font-weight: 900;
       color: #fff;
       margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
     }
 
     .price small {
@@ -287,7 +368,7 @@
       margin-bottom: 24px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .features li {
@@ -295,7 +376,7 @@
       align-items: flex-start;
       gap: 10px;
       font-size: 0.92rem;
-      color: #e4e4e7;
+      color: #e4e4ec;
     }
 
     .features li::before {
@@ -307,9 +388,10 @@
 
     .info-banner {
       background: var(--surface);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+      border-radius: 22px;
+      padding: 26px;
       margin-bottom: 56px;
       display: flex;
       align-items: center;
@@ -319,7 +401,8 @@
     }
 
     .info-banner h3 {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
+      font-weight: 800;
       margin-bottom: 4px;
     }
 
@@ -334,13 +417,14 @@
       text-align: center;
       color: var(--muted);
       font-size: 0.88rem;
+      background: rgba(7, 7, 10, 0.65);
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -356,14 +440,14 @@
     .modal {
       width: 100%;
       max-width: 560px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
+      background: var(--surface-solid);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
       padding: 24px;
       max-height: 92vh;
       overflow-y: auto;
       position: relative;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
     }
 
     .modal-header {
@@ -395,13 +479,13 @@
     }
 
     .close-btn:hover {
-      background: #272732;
+      background: #282838;
     }
 
     .selected-plan-box {
       background: var(--accent-soft);
-      border: 1px solid rgba(225, 29, 72, 0.4);
-      border-radius: 12px;
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      border-radius: 14px;
       padding: 12px 14px;
       margin-bottom: 18px;
       display: flex;
@@ -419,7 +503,7 @@
     .qris-panel {
       background: #ffffff;
       color: #111827;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px;
       text-align: center;
       margin-bottom: 18px;
@@ -437,7 +521,7 @@
     .qris-caption {
       font-size: 0.82rem;
       color: #374151;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .form-group {
@@ -449,18 +533,23 @@
       font-size: 0.88rem;
       font-weight: 700;
       margin-bottom: 6px;
-      color: #e4e4e7;
+      color: #e4e4ec;
     }
 
     .form-control {
       width: 100%;
       padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
       background: var(--surface-2);
       color: var(--text);
       font-size: 0.92rem;
       font-family: inherit;
+    }
+
+    select.form-control option {
+      background: #14141d;
+      color: #f5f5f8;
     }
 
     .form-control:focus {
@@ -479,7 +568,7 @@
       display: none;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 10px;
       text-align: center;
     }
@@ -520,7 +609,9 @@
   <header>
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <img id="headerMascot" alt="Maskot Tengkorak" />
+        <div class="brand-logo-wrap">
+          <img id="headerMascot" alt="Maskot Tengkorak" />
+        </div>
         <span>SLEATH WEB SERVICE</span>
       </a>
       <div class="nav-actions">
@@ -539,13 +630,17 @@
 
   <section class="hero">
     <div class="container">
-      <div class="mascot-box">
-        <img id="heroMascot" alt="Maskot Tengkorak Jasa Web" />
+      <div class="mascot-stage">
+        <div class="mascot-box">
+          <img id="heroMascot" alt="Maskot Tengkorak Jasa Web" />
+        </div>
+        <div class="mascot-shadow"></div>
       </div>
+
       <div class="badge">JASA PEMBUATAN WEBSITE MURAH &amp; CEPAT</div>
       <h1>Bikin Website Keren Mulai <span>Rp30.000</span></h1>
       <p>
-        Butuh landing page, link bio, katalog produk, atau web toko/portofolio? Pilih paket sesuai budget,
+        Butuh web game, toko online, web JB, web topup, web layanan, atau web berita? Pilih paket sesuai budget,
         scan QRIS pembayaran, dan kirim bukti transfer langsung ke WhatsApp admin.
       </p>
       <div class="hero-buttons">
@@ -565,7 +660,7 @@
   <section id="harga" class="container">
     <div class="section-header">
       <h2>List Harga &amp; Detail Paket</h2>
-      <p>Klik tombol <strong>Pesan Sekarang</strong> pada paket pilihanmu untuk memunculkan QRIS dan kirim bukti transfer.</p>
+      <p>Klik tombol <strong>Pesan Sekarang</strong> pada paket pilihanmu untuk memilih jenis web, scan QRIS, dan kirim bukti transfer.</p>
     </div>
 
     <div class="pricing-grid">
@@ -595,7 +690,7 @@
         <div class="popular-tag">Paling Laris</div>
         <div>
           <div class="plan-name">Paket Pro / Katalog &amp; Store</div>
-          <div class="plan-desc">Cocok untuk jualan jasa, katalog produk, atau profil usaha.</div>
+          <div class="plan-desc">Cocok untuk toko online, web JB, topup, layanan, atau berita.</div>
           <div class="price">Rp50.000 <small>/ project</small></div>
           <ul class="features">
             <li>Semua fitur Paket Rp30.000</li>
@@ -692,6 +787,19 @@
         </div>
 
         <div class="form-group">
+          <label for="webCategory">Mau Bikin Web Buat Apa? *</label>
+          <select id="webCategory" class="form-control" required>
+            <option value="" disabled selected>-- Pilih jenis website --</option>
+            <option value="Game">Game</option>
+            <option value="Toko online">Toko online</option>
+            <option value="Web JB">Web JB</option>
+            <option value="Web Topup">Web Topup</option>
+            <option value="Web layanan">Web layanan</option>
+            <option value="Web berita">Web berita</option>
+          </select>
+        </div>
+
+        <div class="form-group">
           <label for="buyerNote">Detail / Request Website *</label>
           <textarea
             id="buyerNote"
@@ -752,7 +860,6 @@
       </svg>
     `);
 
-    // Upload gambar QRIS ke repo GitHub dengan nama qris.jpg (sejajar dengan index.html)
     const QRIS_SOURCE = "./qris.jpg";
 
     const QRIS_FALLBACK_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
@@ -829,6 +936,7 @@
       event.preventDefault();
 
       const buyerName = document.getElementById("buyerName").value.trim();
+      const webCategory = document.getElementById("webCategory").value;
       const buyerNote = document.getElementById("buyerNote").value.trim();
       const fileInput = document.getElementById("proofFile");
 
@@ -842,6 +950,7 @@
       const message =
         `Halo Admin SLEATH WEB SERVICE, saya mau konfirmasi pesanan & bukti transfer:%0A%0A` +
         `• *Nama:* ${encodeURIComponent(buyerName)}%0A` +
+        `• *Jenis Web:* ${encodeURIComponent(webCategory)}%0A` +
         `• *Paket:* ${encodeURIComponent(currentPlanName)} (${encodeURIComponent(currentPlanPrice)})%0A` +
         `• *Detail / Request:* ${encodeURIComponent(buyerNote)}%0A` +
         `• *File Bukti TF:* ${encodeURIComponent(fileName)}%0A%0A` +
@@ -852,4 +961,4 @@
     }
   </script>
 </body>
-  </html>
+        </html>
