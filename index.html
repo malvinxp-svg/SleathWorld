@@ -1,1 +1,855 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLEATH WEB SERVICE — Jasa Pembuatan Website</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-2: #1a1a21;
+      --border: #2a2a35;
+      --text: #f4f4f6;
+      --muted: #a1a1aa;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: rgba(225, 29, 72, 0.14);
+      --success: #22c55e;
+      --gold: #facc15;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-wa:hover {
+      background: #15803d;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: #4b4b5c;
+      background: #22222c;
+    }
+
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.18), transparent 60%);
+    }
+
+    .mascot-box {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 20px;
+      border-radius: 26px;
+      background: #ffffff;
+      padding: 10px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 12px 32px rgba(225, 29, 72, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mascot-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(225, 29, 72, 0.4);
+      color: #fda4af;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-header {
+      text-align: center;
+      margin: 36px auto 28px;
+      max-width: 640px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+      margin-bottom: 56px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #464658;
+    }
+
+    .card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 12px 36px rgba(225, 29, 72, 0.16);
+      background: linear-gradient(180deg, rgba(225, 29, 72, 0.08) 0%, var(--surface) 38%);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .plan-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .plan-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .price small {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #e4e4e7;
+    }
+
+    .features li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .info-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .info-banner h3 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .info-banner p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      max-height: 92vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .close-btn:hover {
+      background: #272732;
+    }
+
+    .selected-plan-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(225, 29, 72, 0.4);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .selected-plan-box strong {
+      color: #fda4af;
+      font-size: 1rem;
+    }
+
+    .qris-panel {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .qris-panel img {
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .qris-caption {
+      font-size: 0.82rem;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #e4e4e7;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .file-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .preview-box {
+      margin-top: 10px;
+      display: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .preview-box.show {
+      display: block;
+    }
+
+    .preview-box img {
+      max-height: 180px;
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    .preview-name {
+      font-size: 0.8rem;
+      color: #86efac;
+      margin-top: 6px;
+      word-break: break-all;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .brand span {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img id="headerMascot" alt="Maskot Tengkorak" />
+        <span>SLEATH WEB SERVICE</span>
+      </a>
+      <div class="nav-actions">
+        <a href="#harga" class="btn btn-ghost">List Harga</a>
+        <a
+          href="https://chat.whatsapp.com/GMu4WM0k71OJ42kvSjyaK9?s=cl&p=a&iam=2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-wa"
+        >
+          Join Grup WA
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="mascot-box">
+        <img id="heroMascot" alt="Maskot Tengkorak Jasa Web" />
+      </div>
+      <div class="badge">JASA PEMBUATAN WEBSITE MURAH &amp; CEPAT</div>
+      <h1>Bikin Website Keren Mulai <span>Rp30.000</span></h1>
+      <p>
+        Butuh landing page, link bio, katalog produk, atau web toko/portofolio? Pilih paket sesuai budget,
+        scan QRIS pembayaran, dan kirim bukti transfer langsung ke WhatsApp admin.
+      </p>
+      <div class="hero-buttons">
+        <a href="#harga" class="btn btn-primary">Lihat Paket &amp; Pesan</a>
+        <a
+          href="https://chat.whatsapp.com/GMu4WM0k71OJ42kvSjyaK9?s=cl&p=a&iam=2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-wa"
+        >
+          Join Grup WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="harga" class="container">
+    <div class="section-header">
+      <h2>List Harga &amp; Detail Paket</h2>
+      <p>Klik tombol <strong>Pesan Sekarang</strong> pada paket pilihanmu untuk memunculkan QRIS dan kirim bukti transfer.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <article class="card">
+        <div>
+          <div class="plan-name">Paket Starter / Link Bio</div>
+          <div class="plan-desc">Cocok untuk personal branding, link sosmed, atau promo simpel.</div>
+          <div class="price">Rp30.000 <small>/ project</small></div>
+          <ul class="features">
+            <li>1 Halaman Website Responsif (HP &amp; Laptop)</li>
+            <li>Desain clean &amp; modern sesuai tema</li>
+            <li>Tombol kontak / WhatsApp &amp; link media sosial</li>
+            <li>Gratis revisi ringan 1x</li>
+            <li>File source code (HTML/CSS) siap pakai</li>
+          </ul>
+        </div>
+        <button
+          type="button"
+          class="btn btn-primary"
+          onclick="openOrderModal('Paket Starter / Link Bio', 'Rp30.000')"
+        >
+          Pesan Sekarang
+        </button>
+      </article>
+
+      <article class="card featured">
+        <div class="popular-tag">Paling Laris</div>
+        <div>
+          <div class="plan-name">Paket Pro / Katalog &amp; Store</div>
+          <div class="plan-desc">Cocok untuk jualan jasa, katalog produk, atau profil usaha.</div>
+          <div class="price">Rp50.000 <small>/ project</small></div>
+          <ul class="features">
+            <li>Semua fitur Paket Rp30.000</li>
+            <li>Struktur lebih lengkap (Hero, List Layanan/Produk, FAQ)</li>
+            <li>Integrasi form/tombol order otomatis ke WhatsApp</li>
+            <li>Animasi interaktif &amp; tampilan lebih rapi</li>
+            <li>Gratis revisi hingga 2x</li>
+          </ul>
+        </div>
+        <button
+          type="button"
+          class="btn btn-primary"
+          onclick="openOrderModal('Paket Pro / Katalog & Store', 'Rp50.000')"
+        >
+          Pesan Sekarang
+        </button>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="plan-name">Paket Custom / Full Fitur</div>
+          <div class="plan-desc">Cocok untuk brand/komunitas yang butuh custom layout &amp; fitur ekstra.</div>
+          <div class="price">Rp100.000 <small>/ project</small></div>
+          <ul class="features">
+            <li>Semua fitur Paket Rp50.000</li>
+            <li>Custom desain &amp; tata letak sesuai request</li>
+            <li>Multi-section / modal interaktif / kalkulator atau katalog detail</li>
+            <li>Bantuan panduan upload ke GitHub Pages</li>
+            <li>Prioritas pengerjaan &amp; revisi hingga 3x</li>
+          </ul>
+        </div>
+        <button
+          type="button"
+          class="btn btn-primary"
+          onclick="openOrderModal('Paket Custom / Full Fitur', 'Rp100.000')"
+        >
+          Pesan Sekarang
+        </button>
+      </article>
+    </div>
+
+    <div class="info-banner">
+      <div>
+        <h3>Gabung Grup WhatsApp Komunitas &amp; Info Promo</h3>
+        <p>Dapatkan info slot kosong, promo pembuatan website, dan update terbaru langsung di grup.</p>
+      </div>
+      <a
+        href="https://chat.whatsapp.com/GMu4WM0k71OJ42kvSjyaK9?s=cl&p=a&iam=2"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-wa"
+      >
+        Join Grup WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>SLEATH WEB SERVICE</strong> • WhatsApp Admin: +62 838-2575-5774</p>
+    </div>
+  </footer>
+
+  <div id="orderModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Pembayaran &amp; Konfirmasi Order</h3>
+        <button type="button" class="close-btn" onclick="closeOrderModal()" aria-label="Tutup">&times;</button>
+      </div>
+
+      <div class="selected-plan-box">
+        <div>
+          <div style="font-size: 0.78rem; color: var(--muted);">Paket Dipilih</div>
+          <strong id="selectedPlanText">Paket Pro - Rp50.000</strong>
+        </div>
+        <span style="font-size: 0.8rem; color: var(--gold); font-weight: 700;">Scan QRIS di bawah</span>
+      </div>
+
+      <div class="qris-panel">
+        <img id="qrisImage" alt="QRIS Pembayaran Sleath, Service" />
+        <div class="qris-caption">Sleath, Service • NMID: ID1026511142790</div>
+      </div>
+
+      <form id="orderForm" onsubmit="submitToWhatsApp(event)">
+        <div class="form-group">
+          <label for="buyerName">Nama Kamu *</label>
+          <input
+            type="text"
+            id="buyerName"
+            class="form-control"
+            placeholder="Contoh: Rizky"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="buyerNote">Detail / Request Website *</label>
+          <textarea
+            id="buyerNote"
+            rows="3"
+            class="form-control"
+            placeholder="Tulis nama brand/web, warna yang diinginkan, atau catatan lainnya..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="proofFile">Upload Bukti Transfer (Screenshot / Foto) *</label>
+          <input
+            type="file"
+            id="proofFile"
+            class="form-control"
+            accept="image/*"
+            onchange="handleProofPreview(event)"
+            required
+          />
+          <div class="file-hint">
+            Pilih gambar bukti transfer. Setelah klik tombol kirim di bawah, WhatsApp admin (+62 838-2575-5774) akan terbuka dengan detail order otomatis—tinggal lampirkan gambar bukti transfer yang kamu pilih.
+          </div>
+          <div id="proofPreview" class="preview-box">
+            <img id="proofImg" alt="Preview Bukti Transfer" />
+            <div id="proofFileName" class="preview-name"></div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-wa">
+            Kirim Bukti TF ke WhatsApp (+62 838-2575-5774)
+          </button>
+          <a
+            href="https://chat.whatsapp.com/GMu4WM0k71OJ42kvSjyaK9?s=cl&p=a&iam=2"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost"
+          >
+            Join Grup WhatsApp
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const MASCOT_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200">
+        <rect width="220" height="200" fill="#ffffff"/>
+        <path d="M44 108 C38 62, 76 34, 122 36 C168 38, 190 70, 180 112 C174 138, 144 146, 126 146 L122 174 C120 182, 110 182, 108 173 L105 157 L99 176 C97 183, 87 182, 85 174 L80 146 C58 144, 49 126, 44 108 Z"
+              fill="#ececef" stroke="#2d0819" stroke-width="8" stroke-linejoin="round"/>
+        <ellipse cx="88" cy="103" rx="20" ry="24" transform="rotate(-12 88 103)" fill="#2d0819"/>
+        <ellipse cx="82" cy="94" rx="5.5" ry="8.5" transform="rotate(-18 82 94)" fill="#7a495f"/>
+        <ellipse cx="144" cy="96" rx="19" ry="24" transform="rotate(10 144 96)" fill="#2d0819"/>
+        <ellipse cx="138" cy="87" rx="5.5" ry="8.5" transform="rotate(6 138 87)" fill="#7a495f"/>
+        <path d="M116 115 C110 115, 106 125, 108 132 C110 136, 122 136, 125 131 C127 124, 122 115, 116 115 Z" fill="#2d0819"/>
+      </svg>
+    `);
+
+    // Upload gambar QRIS ke repo GitHub dengan nama qris.jpg (sejajar dengan index.html)
+    const QRIS_SOURCE = "./qris.jpg";
+
+    const QRIS_FALLBACK_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="320" height="360" viewBox="0 0 320 360">
+        <rect width="320" height="360" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
+        <rect x="0" y="0" width="320" height="56" rx="12" fill="#dc2626"/>
+        <text x="160" y="25" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="800">SLEATH, SERVICE</text>
+        <text x="160" y="44" text-anchor="middle" fill="#fee2e2" font-family="sans-serif" font-size="11" font-weight="600">NMID: ID1026511142790</text>
+        <text x="160" y="135" text-anchor="middle" fill="#111827" font-family="sans-serif" font-size="13" font-weight="700">Upload file qris.jpg ke GitHub</text>
+        <text x="160" y="156" text-anchor="middle" fill="#dc2626" font-family="sans-serif" font-size="13" font-weight="800">di folder yang sama dengan index.html</text>
+      </svg>
+    `);
+
+    document.getElementById("headerMascot").src = MASCOT_SVG;
+    document.getElementById("heroMascot").src = MASCOT_SVG;
+
+    const qrisImgEl = document.getElementById("qrisImage");
+    qrisImgEl.onerror = function () {
+      this.onerror = null;
+      this.src = QRIS_FALLBACK_SVG;
+    };
+    qrisImgEl.src = QRIS_SOURCE || QRIS_FALLBACK_SVG;
+
+    const WHATSAPP_NUMBER = "6283825755774";
+    let currentPlanName = "";
+    let currentPlanPrice = "";
+    let selectedFileName = "";
+
+    function openOrderModal(planName, planPrice) {
+      currentPlanName = planName;
+      currentPlanPrice = planPrice;
+      document.getElementById("selectedPlanText").textContent = `${planName} — ${planPrice}`;
+      const modal = document.getElementById("orderModal");
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById("orderModal");
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("orderModal").addEventListener("click", function (e) {
+      if (e.target === this) {
+        closeOrderModal();
+      }
+    });
+
+    function handleProofPreview(event) {
+      const file = event.target.files[0];
+      const previewBox = document.getElementById("proofPreview");
+      const proofImg = document.getElementById("proofImg");
+      const proofFileName = document.getElementById("proofFileName");
+
+      if (!file) {
+        selectedFileName = "";
+        previewBox.classList.remove("show");
+        return;
+      }
+
+      selectedFileName = file.name;
+      proofFileName.textContent = `File siap dilampirkan: ${file.name}`;
+      previewBox.classList.add("show");
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        proofImg.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitToWhatsApp(event) {
+      event.preventDefault();
+
+      const buyerName = document.getElementById("buyerName").value.trim();
+      const buyerNote = document.getElementById("buyerNote").value.trim();
+      const fileInput = document.getElementById("proofFile");
+
+      if (!fileInput.files || fileInput.files.length === 0) {
+        alert("Silakan pilih gambar bukti transfer terlebih dahulu.");
+        return;
+      }
+
+      const fileName = fileInput.files[0].name || selectedFileName;
+
+      const message =
+        `Halo Admin SLEATH WEB SERVICE, saya mau konfirmasi pesanan & bukti transfer:%0A%0A` +
+        `• *Nama:* ${encodeURIComponent(buyerName)}%0A` +
+        `• *Paket:* ${encodeURIComponent(currentPlanName)} (${encodeURIComponent(currentPlanPrice)})%0A` +
+        `• *Detail / Request:* ${encodeURIComponent(buyerNote)}%0A` +
+        `• *File Bukti TF:* ${encodeURIComponent(fileName)}%0A%0A` +
+        `(Saya akan melampirkan foto bukti transfer di chat ini)`;
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+  </html>
